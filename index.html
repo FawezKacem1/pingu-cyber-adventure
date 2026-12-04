@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pingu’s Cyber Adventure : un jeu de plateforme où chaque élément HTML devient un élément de gameplay. Défi KPS – Nuit de l’Info.">
+  <title>Pingu’s Cyber Adventure – KPS</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐧</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+
+  <header>
+    <span class="badge">Nuit de l’Info · Défi KPS</span>
+    <h1>Pingu’s <em>Cyber</em> Adventure</h1>
+    <p>Sauve le serveur de KPS. Ici, chaque balise HTML est un élément du jeu.</p>
+  </header>
+
+  <section id="hud" aria-label="Informations de jeu">
+    <div class="card"><small>Score</small><b id="score">0</b></div>
+    <div class="card"><small>Record</small><b id="best">0</b></div>
+    <div class="card"><small>Vies</small><b id="lives">3</b></div>
+    <div class="card"><small>Niveau</small><b><span id="level">1</span>/3</b><em id="level-name"></em></div>
+    <div class="actions">
+      <button id="btn-pause" type="button" title="Pause (P)">⏸</button>
+      <button id="btn-sound" type="button" title="Son">🔊</button>
+    </div>
+  </section>
+
+  <div id="stage">
+    <main id="game">
+      <div id="world"></div>
+      <div id="hint" hidden>Appuie sur <kbd>E</kbd></div>
+      <form id="quiz" hidden></form>
+      <div id="overlay"></div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="keys">
+      <span><kbd>←</kbd><kbd>→</kbd> ou <kbd>Q</kbd><kbd>D</kbd> Bouger</span>
+      <span><kbd>Espace</kbd> Sauter</span>
+      <span><kbd>E</kbd> Interagir</span>
+      <span><kbd>R</kbd> Recommencer</span>
+      <span><kbd>P</kbd> Pause</span>
+    </div>
+    <p class="legend">
+      <code>div</code> plateformes · <code>ul/li</code> escalier · <code>p</code> pièges ·
+      <code>span</code> pièces · <code>button</code> interrupteur · <code>form</code> énigme
+    </p>
+    <p class="credit">Fait avec HTML, CSS et JavaScript · Mascotte Pingu © KPS</p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
