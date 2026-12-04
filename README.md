@@ -6,6 +6,9 @@ Aucun Canvas : le monde du jeu est construit avec de **vrais éléments HTML**.
 ## Histoire
 Une cyberattaque a frappé le serveur de KPS. Pingu traverse 3 mondes pour le sauver.
 
+## Thèmes
+Le bouton **🏜️ Thème désert** permet de passer du thème polaire au thème désertique. Dans le désert, Pingu est remplacé par un chameau 🐪, le décor devient sablonneux et les ennemis sont des scorpions. Le bouton **❄️ Thème polaire** permet de revenir au thème d'origine.
+
 ## Détournement des éléments HTML
 | Élément | Rôle dans le jeu |
 |---|---|

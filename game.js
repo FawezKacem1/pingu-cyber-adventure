@@ -64,12 +64,13 @@ const hud = { score: $("score"), best: $("best"), lives: $("lives"), level: $("l
 /* ---------- État ---------- */
 const state = {
   mode: "menu",            // menu | play | pause | quiz | over | win
-  levelIndex: 0, score: 0, lives: 3, best: 0
+  levelIndex: 0, score: 0, lives: 3, best: 0, theme: "ice"
 };
 let player, solids, hazards, coins, enemies, door, sw, exitBox, doorEl, swEl;
 let nearSwitch = false, invincible = 0;
 const keys = new Set();
 let jumpBuffer = 0, coyote = 0, interactPressed = false;
+const themeButton = $("btn-theme");
 
 try { state.best = Number(localStorage.getItem("pingu-best")) || 0; } catch (e) { /* stockage indisponible */ }
 
@@ -114,7 +115,28 @@ function updateHud() {
   hud.best.textContent = state.best;
   hud.lives.textContent = "❤️".repeat(Math.max(0, state.lives));
   hud.level.textContent = state.levelIndex + 1;
-  const ln = $("level-name"); if (ln) ln.textContent = LEVELS[state.levelIndex].name;
+  const ln = $("level-name");
+  if (ln) ln.textContent = state.theme === "desert" && state.levelIndex === 0
+    ? "Desert World"
+    : LEVELS[state.levelIndex].name;
+}
+
+function setTheme(theme) {
+  state.theme = theme;
+  const isDesert = theme === "desert";
+  document.body.classList.toggle("theme-desert", isDesert);
+  $("mascot-title").textContent = isDesert ? "Camel’s" : "Pingu’s";
+  $("adventure-title").textContent = isDesert ? "Desert" : "Cyber";
+  $("intro-text").textContent = isDesert
+    ? "Aide Camel à sauver le serveur de KPS au milieu du désert !"
+    : "Sauve le serveur de KPS. Ici, chaque balise HTML est un élément du jeu.";
+  document.title = isDesert ? "Camel’s Desert Adventure – KPS" : "Pingu’s Cyber Adventure – KPS";
+  themeButton.textContent = isDesert ? "❄️ Thème polaire" : "🏜️ Thème désert";
+  themeButton.setAttribute("aria-pressed", String(isDesert));
+  if (player) player.textContent = isDesert ? "🐪" : "🐧";
+  if (enemies) enemies.forEach(enemy => { enemy.el.textContent = isDesert ? "🦂" : "👾"; });
+  updateHud();
+  if (["menu", "over", "win"].includes(state.mode)) showScreen(state.mode);
 }
 
 /* ---------- Construction d'un niveau (éléments HTML réels) ---------- */
@@ -153,7 +175,7 @@ function loadLevel(i) {
 
   L.enemies.forEach(e => {
     const r = { x: e.x, y: GROUND_Y - 26, w: 28, h: 26, min: e.min, max: e.max, dir: 1, alive: true };
-    r.el = make("div", "enemy", r, "👾"); enemies.push(r);
+    r.el = make("div", "enemy", r, state.theme === "desert" ? "🦂" : "👾"); enemies.push(r);
   });
 
   if (L.door) {                         // porte verrouillée
@@ -170,7 +192,7 @@ function loadLevel(i) {
   make("div", "server", exitBox, "🖥️");
 
   player = document.createElement("div");
-  player.id = "player"; player.textContent = "🐧"; world.appendChild(player);
+  player.id = "player"; player.textContent = state.theme === "desert" ? "🐪" : "🐧"; world.appendChild(player);
   resetPlayer();
   updateHud();
 }
@@ -324,7 +346,10 @@ function render() {
 function showScreen(mode) {
   state.mode = mode;
   const content = {
-    menu: ["🐧 Pingu’s Cyber Adventure", "Une cyberattaque a frappé le serveur de KPS. Aide Pingu à le sauver !", "▶ Jouer"],
+    menu: [state.theme === "desert" ? "🐪 Camel’s Desert Adventure" : "🐧 Pingu’s Cyber Adventure",
+      state.theme === "desert"
+        ? "Une cyberattaque a frappé le serveur de KPS. Aide Camel à le sauver dans le désert !"
+        : "Une cyberattaque a frappé le serveur de KPS. Aide Pingu à le sauver !", "▶ Jouer"],
     pause: ["⏸ Pause", "Appuie sur P pour reprendre.", "Reprendre"],
     over: ["💀 Game Over", "Score final : " + state.score, "Rejouer"],
     win: ["🏆 Serveur sauvé !", "Bravo ! Score final : " + state.score + " · Record : " + state.best, "Rejouer"]
@@ -367,6 +392,7 @@ document.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
 window.addEventListener("blur", () => keys.clear());
 
 $("btn-pause").addEventListener("click", togglePause);
+$("btn-theme").addEventListener("click", () => setTheme(state.theme === "desert" ? "ice" : "desert"));
 $("btn-sound").addEventListener("click", e => {
   soundOn = !soundOn; e.currentTarget.textContent = soundOn ? "🔊 Son" : "🔇 Muet";
 });

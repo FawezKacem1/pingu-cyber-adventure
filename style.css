@@ -155,6 +155,40 @@ kbd {
 .legend code { padding: 2px 7px; border-radius: 6px; color: var(--cyan); background: var(--glass); border: 1px solid var(--line); }
 .credit { font-size: 12px; opacity: .7; }
 
+#btn-theme {
+  min-width: 150px; height: 48px; padding: 0 12px; border-radius: 14px; cursor: pointer;
+  color: var(--text); background: var(--glass); border: 1px solid var(--line); font-weight: 700;
+  transition: .2s;
+}
+#btn-theme:hover { border-color: var(--gold); box-shadow: 0 0 14px rgba(255,197,49,.35); transform: translateY(-2px); }
+
+body.theme-desert {
+  --bg: #392316; --glass: rgba(255,239,205,.12); --line: rgba(255,239,205,.25);
+  --cyan: #ffd27a; --violet: #d87837; --green: #8dbb54; --muted: #f0d2a3;
+  background:
+    radial-gradient(800px 400px at 15% -10%, rgba(255,196,95,.32), transparent 60%),
+    radial-gradient(800px 500px at 90% 10%, rgba(211,111,51,.24), transparent 60%),
+    repeating-linear-gradient(165deg, rgba(255,220,154,.035) 0 2px, transparent 2px 48px),
+    #392316;
+}
+.theme-desert #snow { display: none; }
+.theme-desert #game {
+  border-color: rgba(255,210,122,.75);
+  box-shadow: 0 0 40px rgba(255,184,80,.25), 0 20px 60px rgba(0,0,0,.5);
+  background: linear-gradient(#f6ba62, #ffe2a6 76%, #dfaa5b);
+}
+.theme-desert #game::before {
+  content: "☀️"; position: absolute; top: 38px; right: 72px; font-size: 46px; opacity: .9;
+}
+.theme-desert .platform,
+.theme-desert .step {
+  background: linear-gradient(#f5d28a 0 4px, #c98b45 4px, #986035);
+  box-shadow: 0 4px 10px rgba(90,48,18,.3);
+}
+.theme-desert .switch { background: linear-gradient(#ffe49b, #eda83f); }
+.theme-desert .server { filter: drop-shadow(0 0 10px rgba(255,210,122,.8)); }
+.theme-desert #btn-theme:hover { border-color: var(--cyan); }
+
 @keyframes float { to { transform: translateY(-4px); } }
 @keyframes blink { 50% { opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { #snow, .coin { animation: none; } }
